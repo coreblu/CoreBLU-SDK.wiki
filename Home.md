@@ -2,7 +2,22 @@ Welcome to the CoreBLU-SDK wiki!
 
 Coreblu sdk provides beacon scanning functionality for any ordinary / i beacon. 
 
-Complete SDK documentation can be found here http://www.coreblu.com/documentation/sdk/config-app/
+Complete SDK documentation can be found here: http://www.coreblu.com/documentation/sdk/config-app/
+
+
+Add the following permission to AndroidManifest.xml
+
+      <uses-permission android:name="android.permission.BLUETOOTH" />
+      <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+
+Add CoreBLU services to AndroidManifest.xml
+
+       <service
+             android:name="coreblu.SDK.Service.CorebluBeaconService"
+             android:exported="true" />
+       <service
+             android:name="coreblu.SDK.Service.corebluScanService"
+             android:exported="true" />
 
 Scanning:
 
@@ -173,4 +188,3 @@ Turn on Buzzer
 				{
 					mCorebluiBeaconConfiguration.TurnOnBuzzer();
 				}
-
