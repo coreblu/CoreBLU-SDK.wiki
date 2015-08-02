@@ -1,6 +1,6 @@
 Welcome to the CoreBLU-SDK wiki!
 
-Coreblu sdk provides beacon scanning functionality for any ordinary / i beacon. 
+Coreblu sdk provides beacon scanning functionality for any ordinary/iBeacon. 
 
 Complete SDK documentation can be found here: http://www.coreblu.com/documentation/sdk/config-app/
 
@@ -21,8 +21,9 @@ Add CoreBLU services to AndroidManifest.xml
 
 Scanning:
 
-		CorebluDeviceManager mCorebluDeviceManager= new CorebluDeviceManager(Activity);
-start scanning all beacons
+		CorebluDeviceManager mCorebluDeviceManager =
+                                 CorebluDeviceManager.getInstance(getApplicationContext());
+Start scanning all beacons:
 
      mCorebluDeviceManager.startAllBeaconScan(new AnyBeaconListener() {
 
@@ -43,12 +44,7 @@ start scanning all beacons
 			}
 		});
 	
-Stop scanning all beacons
-
-      mCorebluDeviceManager.stopAllBeaconScan();
-
-
-Start scanning ibeacons
+Start scanning ibeacons:
 
       mCorebluDeviceManager.startiBeaconScan(new iBeaconListener() {
 
@@ -67,18 +63,35 @@ Start scanning ibeacons
 			}
 		});
 
-Stop scanning ibeacons
-          mCorebluDeviceManager.stopiBeaconScan();
+Stop scan:
+
+      mCorebluDeviceManager.stopScan();
+
+Scan iBeacons in Region:
+  
+      mCorebluDeviceManager.startiBeaconScan(new IBeaconsInRegionListner() {
+
+			@Override
+			public void IBeaconsInRegion(Collection<iBeacon> beacons , Region region) {
+				// TODO Auto-generated method stub
+				Log.i("Beacons Found" ,"Beacon Count:"+beacons.size()+" Region:"+region.getName());
+
+				
+			}
+		} , new Region("bee", "8c5e1368-1269-11e5-9493-1697f925ec7b",null, null));
+
+
 
 Configuration:
 
       CorebluiBeaconConfiguration mCorebluiBeaconConfiguration= 
-      new CorebluiBeaconConfiguration(Activity,iBeacon#getDevice,mCallBack);
+      CorebluiBeaconConfiguration.getInstance(getApplicationContext(),iBeacon#getDevice,mCallBack);
       boolean connected = false ;
+      CorebluiBeaconConfiguration.CallBack mCallBack;
       
       mCorebluiBeaconConfiguration.connect();
       
-      CorebluiBeaconConfiguration.CallBack mCallBack = new CorebluiBeaconConfiguration.CallBack(){
+      mCallBack = new CorebluiBeaconConfiguration.CallBack(){
 
       		@Override
       		public void onStateChanged(int paramInt) {
