@@ -63,24 +63,30 @@ Start scanning ibeacons:
 			}
 		});
 
-Stop scan:
-
-      mCorebluDeviceManager.stopScan();
 
 Scan iBeacons in Region:
   
-      mCorebluDeviceManager.startiBeaconScan(new IBeaconsInRegionListner() {
-
+    mCorebluDeviceManager.startiBeaconScan(new IBeaconsInRegionListner() {
 			@Override
 			public void IBeaconsInRegion(Collection<iBeacon> beacons , Region region) {
 				// TODO Auto-generated method stub
 				Log.i("Beacons Found" ,"Beacon Count:"+beacons.size()+" Region:"+region.getName());
+			}
 
-				
+			@Override
+			public void didExitRegion(Region region) {
+				// TODO Auto-generated method stub
+			}
+
+			@Override
+			public void didEnterRegion(Region region) {
+				// TODO Auto-generated method stub
 			}
 		} , new Region("bee", "8c5e1368-1269-11e5-9493-1697f925ec7b",null, null));
 
+Stop scan:
 
+      mCorebluDeviceManager.stopScan();
 
 Configuration:
 
@@ -137,10 +143,10 @@ Configuration:
       		}
 
       		@Override
-      		public void onTagInfoReady(String[] paramArrayOfString) {
-      			// TODO Auto-generated method stub
-      			
-      		}
+	        public void onTagInfoReady(TagInfo info) {
+		       // TODO Auto-generated method stub
+	        
+              }
 
       		@Override
       		public void onRssiReady(int paramInt) {
