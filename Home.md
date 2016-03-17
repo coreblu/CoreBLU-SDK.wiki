@@ -2,7 +2,7 @@ Welcome to the CoreBLU-SDK wiki!
 
 Coreblu sdk provides beacon scanning functionality for any ordinary/iBeacon. 
 
-Complete SDK documentation can be found here: http://www.coreblu.com/documentation/sdk/config-app/
+SDK documentation http://www.coreblu.com/documentation/sdk/
 
 
 Add the following permission to AndroidManifest.xml
